@@ -1,0 +1,289 @@
+/* Japanese-inspired theme: light blue & white */
+:root {
+    --blue-50: #f0f9ff;
+    --blue-100: #e0f2fe;
+    --blue-200: #bae6fd;
+    --blue-300: #7dd3fc;
+    --blue-400: #38bdf8;
+    --blue-500: #0ea5e9;
+    --blue-600: #0284c7;
+    --white: #ffffff;
+    --off-white: #fafcff;
+    --text-primary: #1e3a5f;
+    --text-secondary: #4a6fa5;
+    --shadow-soft: rgba(2, 132, 199, 0.08);
+    --shadow-medium: rgba(2, 132, 199, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--white) 50%, var(--blue-100) 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* Floating sakura background */
+.sakura-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.petal {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+}
+
+.petal-1 { top: 10%; left: 5%; animation-delay: 0s; }
+.petal-2 { top: 20%; right: 10%; animation-delay: 1.5s; }
+.petal-3 { top: 60%; left: 15%; animation-delay: 3s; }
+.petal-4 { top: 40%; right: 5%; animation-delay: 4.5s; }
+.petal-5 { top: 80%; left: 8%; animation-delay: 2s; }
+.petal-6 { top: 30%; right: 20%; animation-delay: 5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* Main container */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 500;
+    font-size: 2rem;
+    color: var(--blue-600);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+}
+
+.subtitle {
+    display: block;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.dedication {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.dedication .name {
+    font-weight: 700;
+    color: var(--blue-600);
+    font-size: 1.25rem;
+}
+
+/* Game area */
+.game-area {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px var(--shadow-soft), 0 2px 8px var(--shadow-medium);
+    border: 1px solid var(--blue-200);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--blue-50);
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.score-board, .timer {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.game-board {
+    position: relative;
+    height: 320px;
+    background: linear-gradient(to bottom, var(--blue-50), var(--white));
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--blue-200);
+}
+
+/* Basket */
+.basket {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    user-select: none;
+}
+
+.basket:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+
+.basket.animate {
+    animation: wiggle 0.3s ease;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-50%) rotate(-10deg); }
+    75% { transform: translateX(-50%) rotate(10deg); }
+}
+
+/* Falling items */
+.falling-item {
+    position: absolute;
+    font-size: 2.5rem;
+    pointer-events: none;
+    transition: none;
+}
+
+.falling-item.catch {
+    animation: catchPop 0.4s ease forwards;
+}
+
+@keyframes catchPop {
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* Game controls */
+.game-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+    color: var(--white);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.btn-start:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--shadow-medium);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--blue-600);
+    border: 2px solid var(--blue-300);
+}
+
+.btn-reset:hover:not(:disabled) {
+    background: var(--blue-50);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* End message */
+.message {
+    margin-top: 2rem;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px var(--shadow-soft);
+    border: 1px solid var(--blue-200);
+    text-align: center;
+}
+
+.message.hidden {
+    display: none;
+}
+
+.message-content h2 {
+    font-size: 1.5rem;
+    color: var(--blue-600);
+    margin-bottom: 1rem;
+}
+
+.final-score {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.final-score span {
+    font-weight: 700;
+    color: var(--blue-600);
+}
+
+.wish {
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+}
+
+.jp-wish {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Hide template element */
+#fallingTemplate {
+    display: none;
+}
+
+#hint3d {
+    background-color: black;
+}
